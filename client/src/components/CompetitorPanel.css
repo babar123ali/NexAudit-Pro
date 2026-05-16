@@ -1,0 +1,188 @@
+/* =========================================
+   NEXAUDIT PRO – COMPETITOR PANEL (POLISHED)
+   ========================================= */
+
+.competitor-panel {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition);
+}
+
+.competitor-panel:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.competitor-panel h4 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+/* Input area */
+.competitor-inputs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+
+.competitor-inputs input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  background: var(--color-bg);
+  transition: border-color var(--transition);
+}
+
+.competitor-inputs input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(0,102,255,0.1);
+}
+
+.competitor-inputs button {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background var(--transition);
+}
+
+.competitor-inputs button:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Competitor list */
+.competitor-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-3) 0;
+}
+
+.competitor-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-bg);
+  font-size: 0.85rem;
+}
+
+.competitor-list li:last-child {
+  border-bottom: none;
+}
+
+.competitor-list li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 70%;
+}
+
+.competitor-list button {
+  background: none;
+  border: none;
+  color: var(--color-error);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background var(--transition);
+}
+
+.competitor-list button:hover {
+  background: #fef2f2;
+}
+
+/* Compare button */
+.compare-btn {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: var(--space-2);
+  transition: background var(--transition);
+}
+
+.compare-btn:hover:not(:disabled) {
+  background: var(--color-primary-dark);
+}
+
+.compare-btn:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Comparison results table */
+.comparison-table {
+  margin-top: var(--space-5);
+  overflow-x: auto;
+}
+
+.comparison-table h4 {
+  font-size: var(--text-base);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  color: var(--color-text);
+}
+
+.comparison-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.comparison-table th {
+  background: var(--color-bg);
+  color: var(--color-text-secondary);
+  font-weight: 600;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  padding: 8px 10px;
+  text-align: left;
+}
+
+.comparison-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.comparison-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Highlight the user's main URL row */
+.comparison-table tr:first-child {
+  background: var(--color-primary-light);
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .competitor-inputs {
+    flex-direction: column;
+  }
+  .competitor-inputs button {
+    width: 100%;
+  }
+}

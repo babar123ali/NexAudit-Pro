@@ -1,0 +1,200 @@
+/* =========================================
+   NEXAUDIT PRO – COMPREHENSIVE REPORT (GTMETRIX STYLE)
+   ========================================= */
+
+.detailed-report {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.category-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-header h3 {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.category-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.category-score .score-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: var(--text-sm);
+}
+
+.category-body {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.audit-group {
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.audit-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.audit-group-header span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.audit-group-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.audit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.75rem;
+  transition: background 0.2s;
+}
+
+.audit-item:last-child {
+  border-bottom: none;
+}
+
+.audit-item:hover {
+  background: rgba(0,0,0,0.02);
+}
+
+.audit-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  overflow: hidden;
+}
+
+.audit-status {
+  font-size: 1rem;
+}
+
+.audit-title {
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+
+.audit-value {
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.audit-details-toggle {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  padding: 2px;
+  font-size: 0.7rem;
+}
+
+.audit-details-expanded {
+  background: #f8fafc;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.7rem;
+}
+
+.audit-details-expanded p {
+  margin: 0 0 4px;
+  color: var(--color-text-secondary);
+}
+
+.details-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.details-table th,
+.details-table td {
+  padding: 2px 6px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-bg);
+}
+
+/* Scrollable for long file lists */
+.details-list-scroll {
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* Compact adjustments */
+.chevron-icon {
+  transition: transform 0.2s;
+}
+.chevron-icon.open {
+  transform: rotate(90deg);
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+  .audit-info {
+    max-width: 180px;
+  }
+  .audit-title {
+    max-width: 120px;
+  }
+}
+.audit-savings-summary {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  margin-left: 8px;
+}
