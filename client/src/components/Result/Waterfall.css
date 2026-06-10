@@ -1,0 +1,121 @@
+/* =========================================
+   NEXAUDIT PRO – WATERFALL CHART (POLISHED)
+   ========================================= */
+
+.waterfall-container {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.waterfall-container h3 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-base);
+  color: var(--color-text);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.waterfall-header {
+  display: flex;
+  font-weight: 600;
+  background: var(--color-bg);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: 0.7rem;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px solid var(--color-border);
+}
+
+.waterfall-row {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.8rem;
+  transition: background var(--transition);
+}
+
+.waterfall-row:last-child {
+  border-bottom: none;
+}
+
+.waterfall-row:hover {
+  background: var(--color-bg);
+}
+
+/* Columns */
+.col-file {
+  flex: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.col-size {
+  flex: 1;
+  text-align: center;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.col-time {
+  flex: 4;
+  position: relative;
+  height: 16px;
+  background: var(--color-bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Resource type badges (small colored labels) */
+.waterfall-row .badge {
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  min-width: 56px;
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* Type colours */
+.badge.Script { background-color: #e74c3c; }
+.badge.Image { background-color: #9b59b6; }
+.badge.Stylesheet { background-color: #3498db; }
+.badge.Document { background-color: #059669; }
+.badge.Other { background-color: #94a3b8; }
+
+/* Render‑blocking badge */
+.blocking-badge {
+  font-size: 0.65rem;
+  margin-left: 4px;
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* Timeline bar */
+.time-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 10px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+.time-bar:hover {
+  opacity: 1;
+}
