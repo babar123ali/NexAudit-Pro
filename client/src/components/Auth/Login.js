@@ -5,8 +5,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 
 const Login = ({ setToken, setShowRegister }) => {
     // 🌟 API URL is safely defined once at the top
-    const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
-
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);

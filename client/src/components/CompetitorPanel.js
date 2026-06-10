@@ -4,8 +4,7 @@ import './CompetitorPanel.css';
 import { FiPlus, FiTrash2, FiBarChart2 } from 'react-icons/fi';
 
 // 🌟 API URL defined for dynamic local/production routing
-const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
-
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 const CompetitorPanel = ({ mainUrl }) => {
     const [competitors, setCompetitors] = useState([]);
     const [newCompetitor, setNewCompetitor] = useState('');

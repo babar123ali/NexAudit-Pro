@@ -5,8 +5,7 @@ import { useGoogleLogin } from '@react-oauth/google';
 
 const Register = ({ setToken, setShowRegister }) => {
     // 🌟 API URL safely defined for dynamic routing
-    const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
-
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');

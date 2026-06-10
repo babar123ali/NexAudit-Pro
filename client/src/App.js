@@ -10,8 +10,7 @@ import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
 
 // 🌟 API URL defined globally for all components in this file
-const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
-
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 function App() {
   const [url, setUrl] = useState(() => sessionStorage.getItem('lastUrl') || '');
   const [loading, setLoading] = useState(false);
