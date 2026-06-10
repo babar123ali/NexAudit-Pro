@@ -4,6 +4,9 @@ import { useGoogleLogin } from '@react-oauth/google';
 // import './Register.css'; // 🌟 VIP: CSS import commented out! Ab iski zaroorat nahi.
 
 const Register = ({ setToken, setShowRegister }) => {
+    // 🌟 API URL safely defined for dynamic routing
+    const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
+
     const [firstName, setFirstName] = useState('');
     const [lastName, setLastName] = useState('');
     const [email, setEmail] = useState('');
@@ -44,7 +47,7 @@ const Register = ({ setToken, setShowRegister }) => {
         agreed;
 
     // ==========================================
-    // 🌟 GOOGLE AUTHENTICATION LOGIC (UNTOUCHED)
+    // 🌟 GOOGLE AUTHENTICATION LOGIC
     // ==========================================
     const handleGoogleAuth = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
@@ -52,7 +55,8 @@ const Register = ({ setToken, setShowRegister }) => {
             setError('');
             
             try {
-                const res = await axios.post('http://localhost:5000/api/auth/google', {
+                // 🌟 Updated to use dynamic API_URL
+                const res = await axios.post(`${API_URL}/api/auth/google`, {
                     access_token: tokenResponse.access_token
                 });
                 
@@ -77,7 +81,7 @@ const Register = ({ setToken, setShowRegister }) => {
     });
 
     // ==========================================
-    // NORMAL EMAIL/PASSWORD SUBMIT LOGIC (UNTOUCHED)
+    // NORMAL EMAIL/PASSWORD SUBMIT LOGIC
     // ==========================================
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -100,7 +104,8 @@ const Register = ({ setToken, setShowRegister }) => {
         
         try {
             const name = `${firstName.trim()} ${lastName.trim()}`;
-            const res = await axios.post('http://localhost:5000/api/auth/register', { name, email, password });
+            // 🌟 Updated to use dynamic API_URL
+            const res = await axios.post(`${API_URL}/api/auth/register`, { name, email, password });
             
             localStorage.setItem('token', res.data.authToken);
             localStorage.setItem('user', JSON.stringify(res.data.user));

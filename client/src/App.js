@@ -9,6 +9,9 @@ import {
 import Login from './components/Auth/Login';
 import Register from './components/Auth/Register';
 
+// 🌟 API URL defined globally for all components in this file
+const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
+
 function App() {
   const [url, setUrl] = useState(() => sessionStorage.getItem('lastUrl') || '');
   const [loading, setLoading] = useState(false);
@@ -32,7 +35,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/history', {
+      const res = await axios.get(`${API_URL}/api/history`, {
         headers: { 'auth-token': token }
       });
       setHistory(res.data);
@@ -50,7 +53,7 @@ function App() {
     sessionStorage.setItem('lastTab', 'mobile'); 
     
     try {
-      const res = await axios.post('http://localhost:5000/api/audit', 
+      const res = await axios.post(`${API_URL}/api/audit`, 
         { url, strategy: 'both' }, 
         { headers: { 'auth-token': token } }
       );
@@ -73,7 +76,7 @@ function App() {
     if (!window.confirm("Are you sure you want to delete this audit report?")) return;
     
     try {
-      await axios.delete(`http://localhost:5000/api/history/${id}`, {
+      await axios.delete(`${API_URL}/api/history/${id}`, {
         headers: { 'auth-token': token }
       });
       setHistory(history.filter(item => item._id !== id));
@@ -221,8 +224,8 @@ const AdminDashboard = ({ token }) => {
   const fetchAdminData = async () => {
     try {
       const [usersRes, statsRes] = await Promise.all([
-        axios.get('http://localhost:5000/api/admin/users', { headers: { 'auth-token': token } }),
-        axios.get('http://localhost:5000/api/admin/stats', { headers: { 'auth-token': token } })
+        axios.get(`${API_URL}/api/admin/users`, { headers: { 'auth-token': token } }),
+        axios.get(`${API_URL}/api/admin/stats`, { headers: { 'auth-token': token } })
       ]);
       setUsers(usersRes.data);
       setStats(statsRes.data);
@@ -237,7 +240,7 @@ const AdminDashboard = ({ token }) => {
     if (!window.confirm(`CRITICAL: Are you sure you want to permanently delete the user "${name}" and all their data?`)) return;
     
     try {
-      await axios.delete(`http://localhost:5000/api/admin/users/${id}`, {
+      await axios.delete(`${API_URL}/api/admin/users/${id}`, {
         headers: { 'auth-token': token }
       });
       setUsers(users.filter(u => u._id !== id));
@@ -334,7 +337,7 @@ const UserProfile = ({ user, history, onDelete, token }) => {
   useEffect(() => {
     const fetchWatchlist = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/watchlist', { headers: { 'auth-token': token }});
+        const res = await axios.get(`${API_URL}/api/watchlist`, { headers: { 'auth-token': token }});
         setWatchlist(res.data);
       } catch (err) { console.error("Failed to load watchlist", err); }
     };
@@ -345,7 +348,7 @@ const UserProfile = ({ user, history, onDelete, token }) => {
     e.preventDefault();
     if (!domainInput) return;
     try {
-      const res = await axios.post('http://localhost:5000/api/watchlist', { url: domainInput }, { headers: { 'auth-token': token } });
+      const res = await axios.post(`${API_URL}/api/watchlist`, { url: domainInput }, { headers: { 'auth-token': token } });
       setWatchlist([res.data, ...watchlist]); 
       setDomainInput(''); 
     } catch (err) { alert("Failed to add domain to watchlist."); }
@@ -354,7 +357,7 @@ const UserProfile = ({ user, history, onDelete, token }) => {
   const handleDeleteDomain = async (id) => {
     if (!window.confirm("Remove this domain from your watchlist?")) return;
     try {
-      await axios.delete(`http://localhost:5000/api/watchlist/${id}`, { headers: { 'auth-token': token } });
+      await axios.delete(`${API_URL}/api/watchlist/${id}`, { headers: { 'auth-token': token } });
       setWatchlist(watchlist.filter(item => item._id !== id)); 
     } catch (err) { alert("Failed to remove domain."); }
   };

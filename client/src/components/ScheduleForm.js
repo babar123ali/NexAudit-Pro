@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { FiClock, FiTrash2, FiPlus } from 'react-icons/fi';
 
+// 🌟 API URL defined for dynamic local/production routing
+const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
+
 const ScheduleForm = () => {
     const [url, setUrl] = useState('');
     const [frequency, setFrequency] = useState(24);
@@ -10,7 +13,8 @@ const ScheduleForm = () => {
 
     const fetchSchedules = async () => {
         try {
-            const res = await axios.get('http://localhost:5000/api/schedules');
+            // 🌟 Updated to use dynamic API_URL
+            const res = await axios.get(`${API_URL}/api/schedules`);
             setSchedules(res.data);
         } catch (err) {
             console.error(err);
@@ -25,7 +29,8 @@ const ScheduleForm = () => {
         e.preventDefault();
         if (!url) return;
         try {
-            await axios.post('http://localhost:5000/api/schedules', {
+            // 🌟 Updated to use dynamic API_URL
+            await axios.post(`${API_URL}/api/schedules`, {
                 url,
                 auditType: 'general',
                 strategy: 'desktop',
@@ -39,7 +44,8 @@ const ScheduleForm = () => {
     };
 
     const deleteSchedule = async (id) => {
-        await axios.delete(`http://localhost:5000/api/schedules/${id}`);
+        // 🌟 Updated to use dynamic API_URL
+        await axios.delete(`${API_URL}/api/schedules/${id}`);
         fetchSchedules();
     };
 

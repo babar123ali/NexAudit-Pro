@@ -4,6 +4,9 @@ import { useGoogleLogin } from '@react-oauth/google';
 // import './Login.css'; // 🌟 VIP: CSS import commented out!
 
 const Login = ({ setToken, setShowRegister }) => {
+    // 🌟 API URL is safely defined once at the top
+    const API_URL = import.meta.env?.VITE_API_URL || process.env?.REACT_APP_API_URL || 'http://localhost:5000';
+
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [rememberMe, setRememberMe] = useState(false);
@@ -20,7 +23,7 @@ const Login = ({ setToken, setShowRegister }) => {
     const isFormValid = validateEmail(email) && password.length >= 6;
 
     // ==========================================
-    // 🌟 GOOGLE LOGIN LOGIC (UNTOUCHED)
+    // 🌟 GOOGLE LOGIN LOGIC
     // ==========================================
     const handleGoogleLogin = useGoogleLogin({
         onSuccess: async (tokenResponse) => {
@@ -28,7 +31,8 @@ const Login = ({ setToken, setShowRegister }) => {
             setError('');
             
             try {
-                const res = await axios.post('http://localhost:5000/api/auth/google', {
+                // Properly formatted axios call using API_URL
+                const res = await axios.post(`${API_URL}/api/auth/google`, {
                     access_token: tokenResponse.access_token
                 });
                 
@@ -58,7 +62,7 @@ const Login = ({ setToken, setShowRegister }) => {
     });
 
     // ==========================================
-    // NORMAL EMAIL/PASSWORD LOGIN LOGIC (UNTOUCHED)
+    // NORMAL EMAIL/PASSWORD LOGIN LOGIC
     // ==========================================
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -72,7 +76,8 @@ const Login = ({ setToken, setShowRegister }) => {
         setError('');
         
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+            // Properly formatted axios call using API_URL and login endpoint
+            const res = await axios.post(`${API_URL}/api/auth/login`, { email, password });
             
             if (rememberMe) {
                 localStorage.setItem('token', res.data.authToken);
