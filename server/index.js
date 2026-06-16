@@ -19,7 +19,12 @@ const authRoutes = require('./routes/auth');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
+app.use(cors({
+    origin: ['http://localhost:3000', 'https://nexaudit-app.vercel.app'],
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'auth-token'], // Explicitly allowing your custom token header
+    credentials: true 
+}));
 app.use(express.json());
 
 // 1. Connect to MongoDB
